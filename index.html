@@ -3,20 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tempest Flight Simulator</title>
+    <title>Mandelbrot Explorer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="hud">
-        <div>Altitude: <span id="altitude">0</span> m</div>
-        <div>Speed: <span id="speed">0</span> m/s</div>
-        <div>Thrust: <span id="thrust">0</span>%</div>
-        <div>Heading: <span id="heading">0</span>°</div>
+    <canvas id="mandelbrot-canvas"></canvas>
+    <div id="ui-container">
+        <div class="ui-element">
+            <label for="iterations-input">Max Iterations:</label>
+            <input type="number" id="iterations-input" value="200" min="10" max="5000">
+        </div>
+        <div class="ui-element">
+            <label for="color-scheme-select">Color Scheme:</label>
+            <select id="color-scheme-select">
+                <option value="0">Psychedelic</option>
+                <option value="1">Black & White</option>
+                <option value="2">Smooth</option>
+            </select>
+        </div>
+        <div class="ui-element">
+            <button id="reset-button">Reset View</button>
+        </div>
     </div>
-    <canvas id="bg"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://unpkg.com/three@0.128.0/examples/jsm/loaders/GLTFLoader.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
